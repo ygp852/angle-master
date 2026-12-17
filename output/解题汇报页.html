@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>徒步团「天使与主人」日抛网页 · 解题汇报页</title>
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --card: #FFFFFF;
+      --ink: #1C2B24;
+      --muted: #5A6B62;
+      --pine: #24523E;
+      --pine-soft: #E7F0EB;
+      --terra: #C95B3C;
+      --terra-soft: #FBECE7;
+      --amber: #D98B2B;
+      --amber-soft: #FDF4E3;
+      --border: #DFDDD4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1B231F;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--ink);
+    }
+    .deck {
+      width: min(1280px, 100%);
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 34px 40px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .deck::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 92% 8%, rgba(36, 82, 62, 0.06), transparent 36%),
+                  radial-gradient(circle at 8% 92%, rgba(201, 91, 60, 0.06), transparent 32%);
+      pointer-events: none;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--pine);
+      background: var(--pine-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .meta-badges {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .badge strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 18px;
+      flex: 1;
+      margin: 18px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .col-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .col-1 .num { background: var(--terra); }
+    .col-2 .num { background: var(--amber); }
+    .col-3 .num { background: var(--pine); }
+
+    .item {
+      background: var(--bg);
+      border-radius: 11px;
+      padding: 11px 13px;
+    }
+    .item-head {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .item-body {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .highlight-box {
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .col-1 .highlight-box { background: var(--terra-soft); color: #7C2D18; }
+    .col-2 .highlight-box { background: var(--amber-soft); color: #7A4B0C; }
+    .col-3 .highlight-box { background: var(--pine-soft); color: #193D2D; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .flow-step {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 11px;
+      border-left: 3px solid var(--pine);
+    }
+    .flow-step strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .flow-step span {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      display: block;
+    }
+    .rule-bar {
+      display: flex;
+      gap: 10px;
+      background: #1C2B24;
+      color: #F6F4EE;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.45;
+      align-items: center;
+    }
+    .rule-bar strong { color: #9DE0BA; flex-shrink: 0; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .pill-row { display: flex; gap: 8px; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <header>
+      <div>
+        <span class="eyebrow">第 1 步 · 解题汇报页</span>
+        <h1>徒步团「天使与主人」日抛互动网页</h1>
+        <p class="subtitle">不买服务器 · 单链接防偷看 · 愿望公开 / 配对保密 · 中途退人不断链</p>
+      </div>
+      <div class="meta-badges">
+        <div class="badge">单局规模<strong>20–30 人</strong></div>
+        <div class="badge">使用形态<strong>每条线日抛</strong></div>
+        <div class="badge">微信弱网<strong>纯文字秒开</strong></div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="col col-1">
+        <div class="col-title"><span class="num">1</span>这次想解决什么问题？</div>
+        <div class="item">
+          <div class="item-head">纸条抽签容易变成「小圈子」</div>
+          <div class="item-body">20–30 人现场盲抽，经常出现 3–4 个小循环甚至两人互抽，跨圈破冰感大打折扣。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">愿望发群里一刷屏就找不着</div>
+          <div class="item-body">所有人把 1–3 个愿望发微信群，聊天一多就淹没；想找谁能帮忙或捣乱得翻半天。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">中途有人退出，纸条局直接卡死</div>
+          <div class="item-body">徒步途中临时下撤或加人时，人工调整极易泄密，否则只能全团重抽。</div>
+        </div>
+        <div class="highlight-box">
+          <strong>现实约束：</strong>没有自购服务器、不想发 30 条私聊链接、不需要拍照打卡，必须手机微信里点开就能用。
+        </div>
+      </article>
+
+      <article class="col col-2">
+        <div class="col-title"><span class="num">2</span>为什么要解 / 解决后的价值？</div>
+        <div class="item">
+          <div class="item-head">100% 大圆环，人人跨圈互动</div>
+          <div class="item-body">开局可选「单一大循环」，确保全团 20–30 人串成唯一大环，零互抽小闭环。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">公共广场放大「烟雾弹」乐趣</div>
+          <div class="item-body">愿望公开展示、配对严格隐藏；全团都能去帮别人实现或捣乱，让“猜谁是天使”更有悬念。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">5 秒钟手术级补环，领队零焦虑</div>
+          <div class="item-body">有人退出时只改前任天使的指向，其余 20 多人已进行的任务纹丝不动。</div>
+        </div>
+        <div class="highlight-box">
+          <strong>一句话价值：</strong>用一次 3 分钟的轻量线上开局，保住整趟徒步的温暖惊喜与收官猜谜高潮。
+        </div>
+      </article>
+
+      <article class="col col-3">
+        <div class="col-title"><span class="num">3</span>我们的解题思路是什么？</div>
+        <div class="flow">
+          <div class="flow-step">
+            <strong>① 领队一键开「日抛局」</strong>
+            <span>粘贴群接龙名单，选「大循环 / 防互抽」，生成唯一群链接；这趟走完即抛。</span>
+          </div>
+          <div class="flow-step">
+            <strong>② 单链接 + 4 位口令认领</strong>
+            <span>团员点同一个链接选自己名字，设 4 位口令锁定；忘密码领队后台可一键重置。</span>
+          </div>
+          <div class="flow-step">
+            <strong>③ 严守「愿望公、配对私」</strong>
+            <span>私密卡看「我的主人 + TA 愿望」；公共广场只列「某人愿望 + 助攻/捣乱」。</span>
+          </div>
+          <div class="flow-step">
+            <strong>④ 断链自动桥接 + 一键揭晓</strong>
+            <span>成员退出时自动将「前任天使 → 下任主人」接上；收官时一键放出大圆环图。</span>
+          </div>
+        </div>
+        <div class="rule-bar">
+          <strong>无服务器方案</strong>
+          <span>前端 H5 + 免运维云端免费数据库（腾讯云开发 / EdgeOne），先在本地完整跑通 25 人演练，再配置云端一键上线。</span>
+        </div>
+        <div class="highlight-box">
+          <strong>最小第一步：</strong>先在本地跑通完整闭环（建局 → 口令认领 → 愿望广场助攻 → 退人补环 → 揭晓），确认手感顺滑后直接部署。
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div>核心原则：计算与配对全由确定性规则完成（零随机抽错、零幻觉）｜ 纯文字极简适配山区弱网</div>
+      <div class="pill-row">
+        <span class="pill">我的任务（私密）</span>
+        <span class="pill">愿望广场（公开助攻）</span>
+        <span class="pill">猜猜与揭晓</span>
+        <span class="pill">领队补环管理台</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
