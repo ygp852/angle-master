@@ -12,6 +12,7 @@ import {
   spliceNewMember
 } from '../src/core/game-engine.js';
 import { createAppServer } from '../src/server.js';
+import { onRequest as edgeOnRequest } from '../edge-functions/api/[[default]].js';
 
 function make25Roster() {
   return Array.from({ length: 25 }, (_, i) => `${i + 1}. 山友${i + 1} ${1001 + i}`).join('\n');
@@ -296,3 +297,57 @@ test('end-to-end HTTP flow: create -> claim -> wish -> plaza decoy -> drop repai
     fs.rmSync(tmpFile, { force: true });
   }
 });
+
+test('EdgeOne Pages edge-functions onRequest adapter works end-to-end with KV binding', async () => {
+  const kvMap = new Map();
+  const mockKv = {
+    async get(k) { return kvMap.has(k) ? kvMap.get(k) : null; },
+    async put(k, v) { kvMap.set(k, v); },
+    async delete(k) { kvMap.delete(k); }
+  };
+
+  async function callEdge(pathname, { method = 'GET', body = null, headers = {} } = {}) {
+    const req = new Request(`https://demo.edgeone.app${pathname}`, {
+      method,
+      headers: {
+        ...(body ? { 'content-type': 'application/json' } : {}),
+        ...headers
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const res = await edgeOnRequest({ request: req, env: { ANGEL_KV: mockKv } });
+    return { status: res.status, data: await res.json() };
+  }
+
+  const created = await callEdge('/api/rooms', {
+    method: 'POST',
+    body: {
+      title: 'EdgeOne 实测局',
+      leaderPin: '8888',
+      rosterText: '1. 阿明\n2. 小红\n3. 大刚\n4. 小美',
+      mode: 'single_cycle'
+    }
+  });
+  assert.equal(created.status, 201);
+  const { roomId, leaderToken } = created.data;
+
+  const fetched = await callEdge(`/api/rooms/${roomId}`);
+  assert.equal(fetched.status, 200);
+  assert.equal(fetched.data.room.members.length, 4);
+
+  const member = fetched.data.room.members[0];
+  const claimed = await callEdge(`/api/rooms/${roomId}/claim`, {
+    method: 'POST',
+    body: { memberId: member.id, pin: '1357' }
+  });
+  assert.equal(claimed.status, 200);
+  assert.ok(claimed.data.privateView.master.name);
+
+  const revealed = await callEdge(`/api/rooms/${roomId}/admin/reveal`, {
+    method: 'POST',
+    headers: { 'x-leader-token': leaderToken }
+  });
+  assert.equal(revealed.status, 200);
+  assert.equal(revealed.data.room.revealed, true);
+});
+

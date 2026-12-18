@@ -12,6 +12,24 @@
    - **猜猜与揭晓**：收官前盲选「我猜我的天使是谁」，领队一键全员揭晓大圆环图与福尔摩斯榜单。
 4. **中途退人 O(1) 手术级补环**：某人临时下撤时，自动将「前任天使 → 下一位主人」无缝桥接，全团其余 20 多人任务纹丝不动；也支持中途新加人插环、一键销毁日抛房间。
 
+## 无服务器 3 分钟免费上线（腾讯云 EdgeOne Pages + KV）
+
+无需购买任何服务器，项目已按 EdgeOne Pages 官方规范内置边缘函数入口 [`edge-functions/api/[[default]].js`](edge-functions/api/[[default]].js)（零 Node 内置依赖，直接运行在 EdgeOne 边缘运行时）：
+
+1. 打开腾讯云 **EdgeOne Pages** 控制台，选择「从 Git 仓库导入」，选中本仓库（`angel-master`）。
+2. 构建配置这样填（不需要构建命令）：
+   - **框架预设**：`Other / 无`
+   - **构建命令（Build Command）**：留空
+   - **输出目录（Output Directory）**：`public`
+   - 点击部署即可（EdgeOne 会自动识别根目录下的 `edge-functions/`）。
+3. **绑定免费 KV 数据库（仅需 1 次）**：
+   - 在 EdgeOne Pages 控制台左侧进入「KV 存储（KV Storage）」→ 点击「创建命名空间」（名称随意，如 `angel-rooms`）；
+   - 进入你刚创建的项目 → 「设置 / KV 存储绑定」→ 添加绑定：
+     - **变量名（Variable Name）**：必须填 `ANGEL_KV`
+     - **命名空间**：选择刚建的 `angel-rooms`
+   - 触发一次重新部署（Redeploy）使绑定生效。
+4. 打开 EdgeOne 分配的 `https://xxx.edgeone.app` 网址，立刻可以开局把链接发进徒步微信群！
+
 ## 本地运行（零依赖，仅需 Node.js ≥ 20）
 
 ```bash
@@ -19,15 +37,8 @@ npm start
 # 打开浏览器访问 http://localhost:3090
 ```
 
-运行全套自动化测试：
+运行全套自动化测试（含 EdgeOne 边缘函数 + KV 模拟验收）：
 
 ```bash
 npm test
 ```
-
-## 无服务器免费上线（腾讯云 EdgeOne Pages + KV）
-
-无需自购服务器，项目已内置边缘函数适配入口 [`edgeone/functions/api/[[path]].js`](edgeone/functions/api/[[path]].js)：
-1. 登录腾讯云 **EdgeOne Pages** 控制台，创建新项目并关联本仓库（或上传静态目录 `public/` 与函数目录 `edgeone/functions/`）。
-2. 在控制台新建一个 KV Storage 命名空间，绑定变量名为 `ANGEL_KV`。
-3. 部署完成后即可获得 HTTPS 网址，每条徒步线直接开局发群，7 天后房间自动过期清理，也可在领队管理台手动销毁。
